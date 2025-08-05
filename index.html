@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реферальная система для малого бизнеса | Увеличьте продажи через Telegram</title>
+    <meta name="description" content="Готовая реферальная система в Telegram для кафе, салонов красоты, пекарен. Увеличьте продажи и привлекайте клиентов с помощью бонусной программы.">
+    <meta name="keywords" content="реферальная система, телеграм бот для бизнеса, бонусная программа, малый бизнес">
+
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .cta-button {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .problem h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 80px 0;
+        }
+
+        .solution h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .solution-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .solution-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #5a6c7d;
+        }
+
+        .solution-visual {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 80px 0;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 80px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .pricing-card {
+            background: white;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+        }
+
+        .trial-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-large {
+            background: white;
+            color: #3498db;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .cta-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .support-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .support-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .problem h2,
+            .solution h2,
+            .features h2,
+            .how-it-works h2,
+            .pricing h2,
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">TelegramBonus</div>
+            <a href="#start" class="cta-button">Начать бесплатно</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Увеличьте продажи на 40% с помощью реферальной системы</h1>
+            <p>Готовое решение в Telegram для привлечения и удержания клиентов в вашем кафе, салоне красоты или пекарне</p>
+            <a href="#start" class="cta-large">Попробовать 14 дней бесплатно</a>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">+40%</span>
+                    <span class="stat-label">рост продаж</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2 мин</span>
+                    <span class="stat-label">на настройку</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">150₽</span>
+                    <span class="stat-label">в месяц</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2>Знакомые проблемы?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <span class="problem-icon">😔</span>
+                    <h3>Клиенты приходят редко</h3>
+                    <p>Сложно привлечь новых покупателей и заставить постоянных клиентов возвращаться чаще</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">📊</span>
+                    <h3>Нет данных о клиентах</h3>
+                    <p>Вы не знаете, кто ваши лучшие клиенты и что они предпочитают покупать</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">💸</span>
+                    <h3>Дорогая реклама</h3>
+                    <p>Реклама в соцсетях стоит дорого, а результат непредсказуем</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <h2>Решение уже готово</h2>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h3>Реферальная система в Telegram</h3>
+                    <p>Превратите ваших клиентов в активных промоутеров. За каждого приведенного друга они получают бонусы, которые могут потратить на ваши товары и услуги.</p>
+                    <p>Система работает автоматически - создайте бонусную ссылку, и клиенты сами будут привлекать новых покупателей.</p>
+                    <a href="#features" class="cta-button">Узнать подробнее</a>
+                </div>
+                <div class="solution-visual">
+                    <h4>Как это выглядит:</h4>
+                    <p style="background: #e8f4f8; padding: 20px; border-radius: 8px; margin: 20px 0; font-family: monospace;">
+                        https://t.me/your_bot/?start=ABC123<br><br>
+                        📱 QR-код для быстрого перехода<br>
+                        🎁 Автоматическое начисление бонусов<br>
+                        📊 Отслеживание в реальном времени
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Все необходимые функции</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📊 Подробная аналитика</h3>
+                    <ul class="feature-list">
+                        <li>Количество участников программы</li>
+                        <li>Самые активные клиенты</li>
+                        <li>Статистика по товарам</li>
+                        <li>Повторные покупки</li>
+                        <li>Экспорт в Excel</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🔗 Гибкая реферальная система</h3>
+                    <ul class="feature-list">
+                        <li>Создание бонусных ссылок</li>
+                        <li>QR-коды для офлайн</li>
+                        <li>Настройка сроков действия</li>
+                        <li>Массовое создание ссылок</li>
+                        <li>Персональные промокоды</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🛍️ Внутренняя витрина</h3>
+                    <ul class="feature-list">
+                        <li>Каталог товаров и услуг</li>
+                        <li>Оплата бонусами</li>
+                        <li>Управление ассортиментом</li>
+                        <li>Акции и спецпредложения</li>
+                        <li>Уведомления о новинках</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Маркетинговые инструменты</h3>
+                    <ul class="feature-list">
+                        <li>Конкурсы и розыгрыши</li>
+                        <li>Персональные акции</li>
+                        <li>Система лояльности</li>
+                        <li>Напоминания о бонусах</li>
+                        <li>Сегментация клиентов</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>Как это работает</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Создаете бонусную ссылку</h3>
+                    <p>В системе генерируется уникальная ссылка и QR-код для вашего заведения</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Клиент делится ссылкой</h3>
+                    <p>Ваш постоянный клиент отправляет ссылку друзьям через любой мессенджер</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Друг переходит и покупает</h3>
+                    <p>Новый клиент попадает в ваш бот и совершает покупку</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Бонусы начисляются</h3>
+                    <p>Оба клиента получают бонусы, которые можно потратить на ваши товары</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Простая и честная цена</h2>
+            <p>Никаких скрытых платежей и процентов с продаж</p>
+            
+            <div class="pricing-card">
+                <div class="trial-badge">14 дней бесплатно</div>
+                <div class="price">150₽</div>
+                <div class="price-period">в месяц</div>
+                <ul class="feature-list" style="text-align: left; margin-bottom: 30px;">
+                    <li>Неограниченное количество клиентов</li>
+                    <li>Все функции включены</li>
+                    <li>Техническая поддержка</li>
+                    <li>Обновления бесплатно</li>
+                    <li>Экспорт аналитики</li>
+                </ul>
+                <a href="#start" class="cta-button" style="display: block; text-align: center;">Начать бесплатный период</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="start">
+        <div class="container">
+            <h2>Готовы увеличить продажи?</h2>
+            <p>Присоединяйтесь к нашему сообществу и начните привлекать клиентов уже сегодня</p>
+            <a href="https://t.me/+UPTOn9pLulFiYjZi" class="cta-large" target="_blank">Начать бесплатно →</a>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                14 дней полный доступ • Отмена в любое время
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Техническая поддержка: <a href="https://t.me/aiogram_tgbots" class="support-link" target="_blank">@aiogram_tgbots</a></p>
+            <p style="margin-top: 10px; opacity: 0.7;">© 2025 TelegramBonus. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Simple fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
